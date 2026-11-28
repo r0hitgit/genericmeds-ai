@@ -165,7 +165,7 @@ export default function Navbar({
         </nav>
 
         {/* Right side utilities: Status, Lang, Theme */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           {/* Language Switcher */}
           <div style={{
             display: 'flex',
@@ -201,21 +201,23 @@ export default function Navbar({
 
           {/* Theme Switcher with Lucide Icon */}
           <button
+            data-theme-toggle="true"
             onClick={(e) => (onToggleTheme ? onToggleTheme(e) : setTheme(theme === 'dark' ? 'light' : 'dark'))}
             title="Toggle Theme"
             aria-label="Toggle Theme"
             style={{
-              width: '32px',
-              height: '32px',
+              width: '36px',
+              height: '36px',
               borderRadius: '8px',
               border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-secondary)',
+              touchAction: 'manipulation',
             }}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
 
@@ -223,14 +225,15 @@ export default function Navbar({
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
-              width: '34px',
-              height: '34px',
+              width: '36px',
+              height: '36px',
               borderRadius: '8px',
               border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-main)',
+              touchAction: 'manipulation',
             }}
             className="mobile-hamburger"
           >
@@ -292,29 +295,39 @@ export default function Navbar({
 
           {/* Mobile Theme Toggle */}
           <button
+            data-theme-toggle="true"
             onClick={(e) => {
               if (onToggleTheme) onToggleTheme(e);
               else setTheme(theme === 'dark' ? 'light' : 'dark');
-              setMobileMenuOpen(false);
             }}
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0.6rem 0.85rem',
-              borderRadius: '6px',
+              padding: '0.7rem 0.85rem',
+              borderRadius: '8px',
               fontSize: '0.86rem',
               fontWeight: 500,
               color: 'var(--text-main)',
-              background: 'transparent',
-              borderTop: '1px solid var(--border-subtle)',
-              marginTop: '0.25rem',
-              paddingTop: '0.75rem',
+              background: 'var(--bg-surface-elevated)',
+              border: '1px solid var(--border-subtle)',
+              marginTop: '0.5rem',
+              touchAction: 'manipulation',
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               {theme === 'dark' ? <Sun size={16} color="var(--terracotta-600)" /> : <Moon size={16} color="var(--text-muted)" />}
-              <span>{theme === 'dark' ? (language === 'hi' ? 'लाइट मोड' : 'Light Mode') : (language === 'hi' ? 'डार्क मोड' : 'Dark Mode')}</span>
+              <span>{theme === 'dark' ? (language === 'hi' ? 'लाइट मोड चालू करें' : 'Light Mode') : (language === 'hi' ? 'डार्क मोड चालू करें' : 'Dark Mode')}</span>
+            </span>
+            <span style={{
+              fontSize: '0.72rem',
+              color: 'var(--text-muted)',
+              padding: '0.1rem 0.45rem',
+              borderRadius: '999px',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-subtle)',
+            }}>
+              {theme === 'dark' ? 'Light' : 'Dark'}
             </span>
           </button>
         </div>
