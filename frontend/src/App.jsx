@@ -12,6 +12,7 @@ import FloatingAIAssistant from './components/FloatingAIAssistant';
 import DataSources from './components/DataSources';
 import Footer from './components/Footer';
 import { api } from './services/api';
+import { toggleThemeWithWave } from './utils/themeTransition';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -48,6 +49,10 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('gm_theme', theme);
   }, [theme]);
+
+  const handleToggleTheme = (event) => {
+    toggleThemeWithWave(theme, setTheme, event);
+  };
 
   // Sync language
   useEffect(() => {
@@ -151,6 +156,7 @@ export default function App() {
         setLanguage={setLanguage}
         theme={theme}
         setTheme={setTheme}
+        onToggleTheme={handleToggleTheme}
         sandboxCount={sandboxItems.length}
       />
 

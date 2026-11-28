@@ -26,6 +26,7 @@ export default function Navbar({
   setLanguage,
   theme,
   setTheme,
+  onToggleTheme,
   sandboxCount,
 }) {
   const [healthStatus, setHealthStatus] = useState({ online: false, checking: true });
@@ -200,7 +201,7 @@ export default function Navbar({
 
           {/* Theme Switcher with Lucide Icon */}
           <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={(e) => (onToggleTheme ? onToggleTheme(e) : setTheme(theme === 'dark' ? 'light' : 'dark'))}
             title="Toggle Theme"
             aria-label="Toggle Theme"
             style={{
@@ -289,6 +290,33 @@ export default function Navbar({
             );
           })}
 
+          {/* Mobile Theme Toggle */}
+          <button
+            onClick={(e) => {
+              if (onToggleTheme) onToggleTheme(e);
+              else setTheme(theme === 'dark' ? 'light' : 'dark');
+              setMobileMenuOpen(false);
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '0.6rem 0.85rem',
+              borderRadius: '6px',
+              fontSize: '0.86rem',
+              fontWeight: 500,
+              color: 'var(--text-main)',
+              background: 'transparent',
+              borderTop: '1px solid var(--border-subtle)',
+              marginTop: '0.25rem',
+              paddingTop: '0.75rem',
+            }}
+          >
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              {theme === 'dark' ? <Sun size={16} color="var(--terracotta-600)" /> : <Moon size={16} color="var(--text-muted)" />}
+              <span>{theme === 'dark' ? (language === 'hi' ? 'लाइट मोड' : 'Light Mode') : (language === 'hi' ? 'डार्क मोड' : 'Dark Mode')}</span>
+            </span>
+          </button>
         </div>
       )}
 
