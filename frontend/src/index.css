@@ -405,22 +405,22 @@ a {
   isolation: isolate;
 }
 
-/* Expanding to dark: incoming dark theme on top */
-[data-theme-transition='to-dark']::view-transition-old(root) {
-  z-index: 1;
-}
-[data-theme-transition='to-dark']::view-transition-new(root) {
-  z-index: 999999;
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
-/* Collapsing back to light: outgoing dark theme on top, retracting along same path */
-[data-theme-transition='to-light']::view-transition-old(root) {
-  z-index: 999999;
-}
-[data-theme-transition='to-light']::view-transition-new(root) {
+::view-transition-old(root) {
   z-index: 1;
 }
 
-[data-theme-transitioning] * {
+html.theme-to-light::view-transition-old(root) {
+  z-index: 9999;
+}
+
+html.theme-to-light::view-transition-new(root) {
+  z-index: 1;
+}
+
+html.theme-transitioning * {
   transition: none !important;
 }
