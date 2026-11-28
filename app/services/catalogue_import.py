@@ -302,7 +302,7 @@ class CatalogueImportService:
         prices_created = 0
         aliases_created = 0
 
-        # --- Ingest File A ---
+        # Ingest Jan Aushadhi database
         for _, row in df_a.iterrows():
             drug_code_raw = row.get("drug_code")
             try:
@@ -504,7 +504,7 @@ class CatalogueImportService:
 
         db.flush()
 
-        # --- Ingest File B ---
+        # Ingest brand-to-generic mappings
         brand_lookups_processed = 0
         brand_lookups_linked = 0
         brand_lookups_unresolved = 0
@@ -537,7 +537,7 @@ class CatalogueImportService:
             diff_pct = abs(calc_sav_pct - (src_sav_pct or 0.0)) if (calc_sav_pct is not None and src_sav_pct is not None) else 0.0
             audit_status = "MATCH" if (diff_inr <= 0.05 and diff_pct <= 0.2) else "DISCREPANCY"
 
-            # Reconcile with File A product
+            # Link to existing product
             linked_product = existing_products.get(pmbi_code)
             if linked_product:
                 recon_status = "LINKED"
@@ -644,11 +644,6 @@ class CatalogueImportService:
                                 db.add(alias_obj)
                                 existing_aliases.add(key)
                                 aliases_created += 1
-
-                # Note: Branded market reference price (mkt_ref) belongs to the brand lookup entry
-                # (stored in BrandGenericLookup.branded_market_reference_inr) and must NOT be attached
-                # as a retailer_price to linked_product_id (the PMBJP Jan Aushadhi generic medicine),
-                # so the generic product retains its official subsidized government price.
 
         db.commit()
 

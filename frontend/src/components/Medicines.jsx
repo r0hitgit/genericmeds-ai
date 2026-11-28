@@ -50,7 +50,6 @@ export default function Medicines({
 
   return (
     <section className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      {/* Header */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '1rem' }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
           {isHindi ? 'सत्यापित दवा सूची व जेनेरिक खोज' : 'Medicines & Generic Formulations'}
@@ -62,7 +61,6 @@ export default function Medicines({
         </p>
       </div>
 
-      {/* Single Search Bar (Only one bar) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <form
           onSubmit={handleSubmit}
@@ -174,7 +172,6 @@ export default function Medicines({
         </div>
       </div>
 
-      {/* RESULTS DISPLAYED DIRECTLY BELOW THE BAR */}
       {searchLoading && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
           {[1, 2, 3, 4, 5, 6].map((i) => (

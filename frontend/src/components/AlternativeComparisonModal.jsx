@@ -71,7 +71,6 @@ export default function AlternativeComparisonModal({
 
   return createPortal(
     <>
-      {/* 1. Backdrop Overlay */}
       <div
         onClick={onClose}
         style={{
@@ -91,7 +90,6 @@ export default function AlternativeComparisonModal({
         aria-hidden="true"
       />
 
-      {/* 2. Modal Container */}
       <div
         style={{
           position: 'fixed',

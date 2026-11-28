@@ -1,10 +1,4 @@
-/* ==========================================================================
-   GenericMeds AI - Minimalist Clean Medical Design System
-   Exact Reference Palette: Warm Cream / Terracotta / Warm Neutral Stone
-   ========================================================================== */
-
 :root {
-  /* Brand Terracotta & Warm Palette */
   --terracotta-50: #fdf6f2;
   --terracotta-100: #fbeee6;
   --terracotta-200: #f6dcce;
@@ -38,7 +32,7 @@
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Light Theme Variables (Default matching reference screenshot) */
+/* Light Theme */
 [data-theme='light'], :root:not([data-theme='dark']) {
   --bg-page: #faf8f5;            /* Warm off-white / linen */
   --bg-surface: #ffffff;         /* Pure white cards */
@@ -184,7 +178,7 @@ a {
   }
 }
 
-/* Clean Cards (as seen in screenshot) */
+/* Clean Cards */
 .clean-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);

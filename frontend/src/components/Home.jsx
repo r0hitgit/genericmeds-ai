@@ -52,14 +52,11 @@ export default function Home({
 
   return (
     <section className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-      {/* Hero Header Area matching screenshot */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-        {/* Top Tagline Pill */}
         <div className="hero-pill-badge">
           <span>{isHindi ? 'भरोसेमंद दवाएं। पारदर्शी कीमतें।' : 'Trusted medicine. Transparent prices.'}</span>
         </div>
 
-        {/* Hero Title */}
         <h1 style={{
           fontSize: 'clamp(2rem, 4.5vw, 3rem)',
           fontWeight: 800,
@@ -72,7 +69,6 @@ export default function Home({
           {isHindi ? 'भारत में सस्ती व सत्यापित जेनेरिक दवाएं' : 'Affordable, verified generic medicine in India'}
         </h1>
 
-        {/* Hero Subtitle */}
         <p style={{
           fontSize: '1rem',
           color: 'var(--text-secondary)',
@@ -85,7 +81,6 @@ export default function Home({
             : 'Find accredited Jan Aushadhi alternatives, understand active salts with AI, and get verified price comparisons across PMBJP and NPPA.'}
         </p>
 
-        {/* Single Search Bar */}
         <form
           onSubmit={handleSubmit}
           style={{
@@ -162,7 +157,6 @@ export default function Home({
           </button>
         </form>
 
-        {/* Quick Suggestion Pills */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
           <span>{isHindi ? 'लोकप्रिय:' : 'Popular:'}</span>
           {popularSearches.map((term) => (
@@ -194,7 +188,6 @@ export default function Home({
         </div>
       </div>
 
-      {/* RESULTS DISPLAYED JUST BELOW THE SEARCH BAR */}
       {searchLoading && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
           {[1, 2, 3, 4].map((i) => (
@@ -404,7 +397,6 @@ export default function Home({
         </div>
       )}
 
-      {/* 4 Value Proposition Cards matching screenshot */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -471,7 +463,6 @@ export default function Home({
         </div>
       </div>
 
-      {/* "How it works" 4-Step Section matching screenshot */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
           {isHindi ? 'यह कैसे काम करता है' : 'How it works'}

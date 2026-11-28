@@ -84,7 +84,7 @@ class MedicineSearchService:
                 items=[]
             )
 
-        # Layer 1 & 2: Exact code, brand, generic, alias, or brand lookup match
+        # Exact code, brand, generic, alias, or brand lookup match
         exact_filters = [
             func.lower(MedicineProduct.brand_name) == q_clean.lower(),
             func.lower(MedicineProduct.generic_name) == q_clean.lower(),
@@ -104,7 +104,6 @@ class MedicineSearchService:
 
         exact_results = exact_query.all()
 
-        # Check exact alias match
         alias_product_ids = [
             a.product_id
             for a in db.query(MedicineAlias.product_id).filter(
@@ -112,7 +111,6 @@ class MedicineSearchService:
             ).all()
         ]
 
-        # Check BrandGenericLookup match
         brand_lookup_product_ids = [
             b.linked_product_id
             for b in db.query(BrandGenericLookup.linked_product_id).filter(
@@ -140,8 +138,7 @@ class MedicineSearchService:
                     exact_results.append(p)
                     seen_ids.add(p.id)
 
-        # If branded products are present in exact_results but no generic equivalent was matched,
-        # resolve top verified Jan Aushadhi alternatives so users always see the generic equivalent
+        # Include verified generic equivalents when a branded medicine is queried directly
         if exact_results and not jan_aushadhi_only:
             seen_ids = {p.id for p in exact_results}
             branded_items = [p for p in exact_results if not p.is_jan_aushadhi]
@@ -177,7 +174,7 @@ class MedicineSearchService:
                 items=[cls._to_summary(p) for p in paged],
             )
 
-        # Fallback to broader search (brand, generic, code, therapeutic group, ingredients, or aliases)
+        # Substring search across brand, generic name, active ingredients, and aliases
         search_pattern = f"%{q_clean}%"
         base_query = db.query(MedicineProduct).distinct().options(
             joinedload(MedicineProduct.ingredients).joinedload(ProductIngredient.ingredient),

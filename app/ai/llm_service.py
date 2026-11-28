@@ -126,8 +126,8 @@ Instructions:
 3. If no matching verified medicine was found or prices are unverified, clearly state that limitation.
 4. Emphasize that substitution requires consulting a doctor or licensed pharmacist.
 5. Do NOT invent prices, manufacturers, or medical approvals.
-7. Use clean, plain formatting without informal symbols like '@' (write 'for ₹X' or 'priced at ₹X'). Avoid unnecessary asterisks.
-8. End with the mandatory medical disclaimer.
+6. Use clean, plain formatting without informal symbols like '@' (write 'for ₹X' or 'priced at ₹X'). Avoid unnecessary asterisks.
+7. End with the mandatory medical disclaimer.
 """
         response_text = await self._call_gemini(prompt, system_instruction=SYSTEM_PROMPT)
         if response_text:

@@ -31,7 +31,7 @@
 - **Price Comparison & Savings Calculator**: Automatically normalizes pack sizes (e.g., 10 tablets vs. 15 tablets) and computes exact unit savings and percentage savings against commercial Maximum Retail Prices (MRP).
 - **Pan-India Jan Aushadhi Kendra Locator**: Dual GPS browser geolocation + instant 6-digit postal PIN code auto-detection (with official India Post API + district/state fallback).
 - **Floating AI Clinical Assistant**: Dedicated floating widget in the bottom-right corner powered by Google Gemini and RAG grounded in statutory PMBI records.
-- **Apple-Style Glassmorphism UI**: High-focus comparison modal with glassmorphic backdrop fading, keeping the global navigation bar and footer completely visible.
+- **Interactive Modal Comparison**: Focused comparison modal with backdrop overlay, allowing instant salt and price comparison without losing navigation context.
 - **Bilingual Grounded Explanations**: Seamless switching between simple English and Hindi (हिंदी).
 - **Clinical Safety Guardrails**: Strict warnings for high-risk Narrow Therapeutic Index (NTI) drugs (insulin, warfarin, carbamazepine, injectables), emergency symptom triage (112 / 108 helplines), and statutory medical advisories.
 
@@ -195,9 +195,9 @@ npm run dev
 
 ---
 
-## 5. Automated Test Suite (60/60 Passed)
+## 5. Automated Test Suite (65/65 Passed)
 
-GenericMeds AI includes 60 unit and integration tests verifying:
+GenericMeds AI includes 65 unit and integration tests verifying:
 - Multi-salt active ingredient equivalence matching
 - Schedule H, H1, and Narrow Therapeutic Index safety rules
 - Price normalization and savings calculations
@@ -211,7 +211,7 @@ Run pytest:
 
 Output:
 ```text
-======================== 60 passed in 17.99s ========================
+======================== 65 passed in 17.72s ========================
 ```
 
 ---

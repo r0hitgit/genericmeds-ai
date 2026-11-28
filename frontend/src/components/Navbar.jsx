@@ -78,7 +78,6 @@ export default function Navbar({
       backgroundColor: 'var(--bg-surface)',
       borderBottom: '1px solid var(--border-subtle)',
     }}>
-      {/* Top Advisory Strip */}
       <div style={{
         background: 'var(--disclaimer-bg)',
         borderBottom: '1px solid var(--disclaimer-border)',
@@ -103,9 +102,7 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Main Navbar */}
       <div className="max-w-content" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px' }}>
-        {/* Brand Logo matching favicon */}
         <div
           onClick={() => setActiveTab('home')}
           style={{
@@ -127,7 +124,6 @@ export default function Navbar({
           </span>
         </div>
 
-        {/* Centered Clean Text Navigation Links - HOME AND MEDICINES ARE NOW COMPLETELY SEPARATE */}
         <nav style={{ display: 'none', alignItems: 'center', gap: '1.5rem' }} className="desktop-nav">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;

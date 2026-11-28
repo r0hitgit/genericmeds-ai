@@ -255,13 +255,11 @@ export default function KendraLocator({ language }) {
         </div>
       </div>
 
-      {/* Dual Search Options matching clean card layout */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
         gap: '1.25rem',
       }}>
-        {/* Option 1: GPS */}
         <div className="clean-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}>
           <div>
             <span style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--terracotta-600)', letterSpacing: '0.04em' }}>

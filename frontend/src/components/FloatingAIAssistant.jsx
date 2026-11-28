@@ -181,7 +181,6 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
 
   return (
     <>
-      {/* Floating Chat Window */}
       {isOpen && (
         <div
           style={{
@@ -201,7 +200,6 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
             animation: 'fadeInScale 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          {/* Header matching Screenshot 1 */}
           <div
             style={{
               padding: '0.85rem 1rem',
@@ -214,7 +212,6 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              {/* Exact Terracotta Squircle Icon from Screenshot */}
               <div
                 style={{
                   width: '34px',
@@ -517,7 +514,6 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
           e.currentTarget.style.boxShadow = '0 8px 28px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(184, 66, 24, 0.2)';
         }}
       >
-        {/* Exact Terracotta Squircle Icon from Screenshot */}
         <div
           style={{
             width: '38px',
@@ -535,7 +531,6 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
           <Bot size={22} color="#fff" strokeWidth={2} />
         </div>
 
-        {/* Text Label */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
           <span style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
             {isOpen ? 'Close Chat' : 'AI Assistant'}

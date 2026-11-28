@@ -28,7 +28,6 @@ export default function App() {
     }
   });
 
-  // In-Memory Search State: Stays alive when clicking tabs, but cleanses on page refresh!
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState(null);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -37,7 +36,6 @@ export default function App() {
 
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Clean up any stale query/results from localStorage so refresh is always clean
   useEffect(() => {
     localStorage.removeItem('gm_query');
     localStorage.removeItem('gm_results');
@@ -121,7 +119,6 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Toast Notification (docked bottom-left so it never blocks the floating AI assistant) */}
       {toastMessage && (
         <div style={{
           position: 'fixed',
@@ -231,10 +228,8 @@ export default function App() {
         </div>
       </main>
 
-      {/* Global Footer */}
       <Footer language={language} onNavigate={setActiveTab} />
 
-      {/* Floating AI Assistant in Bottom Right (Home & Search pages) */}
       {activeTab !== 'chat' && (
         <FloatingAIAssistant
           language={language}

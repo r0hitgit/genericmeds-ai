@@ -23,25 +23,18 @@ export default function BrandLogo({ size = 28, className = '' }) {
         </linearGradient>
       </defs>
 
-      {/* Terracotta Brand Squircle Container */}
       <rect width="64" height="64" rx="16" fill="url(#gmBrandGrad)" />
 
-      {/* Modern Medical Cross + Angled Capsule */}
       <g transform="translate(32, 32) rotate(-45) translate(-32, -32)">
-        {/* Top Half of Capsule */}
         <path
           d="M23 20C23 15.0294 27.0294 11 32 11C36.9706 11 41 15.0294 41 20V31H23V20Z"
           fill="url(#gmPillGrad)"
         />
-        {/* Bottom Half of Capsule */}
         <path
           d="M23 33H41V44C41 48.9706 36.9706 53 32 53C27.0294 53 23 48.9706 23 44V33Z"
           fill="#fceee6"
         />
-        {/* Crisp Central Dividing Band */}
         <line x1="23" y1="32" x2="41" y2="32" stroke="#b84218" strokeWidth="2.5" />
-
-        {/* Medical Cross Symbol on Top Half */}
         <rect x="29.5" y="18" width="5" height="9" rx="1.5" fill="#b84218" />
         <rect x="27.5" y="20" width="9" height="5" rx="1.5" fill="#b84218" />
       </g>

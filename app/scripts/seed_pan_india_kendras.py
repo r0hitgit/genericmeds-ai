@@ -8,7 +8,7 @@ from app.core.database import SessionLocal
 from app.models.kendra import JanAushadhiKendra
 
 PAN_INDIA_KENDRAS = [
-    # Gorakhpur (Directly matches user query 273004!)
+    # Gorakhpur
     {
         "official_kendra_code": "PMBJK-UP-GKP-04",
         "kendra_name": "Jan Aushadhi Kendra Ashok Nagar & Basharatpur",

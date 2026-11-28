@@ -57,8 +57,6 @@ export default function Footer({ language = 'en', onNavigate }) {
       fontSize: '0.8rem',
     }}>
       <div className="max-w-content" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        
-        {/* Top Trust & Highlight Banner */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -343,7 +341,6 @@ export default function Footer({ language = 'en', onNavigate }) {
             © {new Date().getFullYear()} GenericMeds AI • {isHindi ? 'भारतीय नागरिकों हेतु सस्ती स्वास्थ्य सेवा पहल' : 'In Public Interest for Indian Healthcare Accessibility'}
           </div>
 
-          {/* Interactive Policy Modal Buttons & Scroll to Top */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setActiveModal('privacy')}
