@@ -415,14 +415,6 @@ a {
   z-index: 1;
 }
 
-html.theme-to-light::view-transition-old(root) {
-  z-index: 9999;
-}
-
-html.theme-to-light::view-transition-new(root) {
-  z-index: 1;
-}
-
 html.theme-transitioning * {
   transition: none !important;
 }

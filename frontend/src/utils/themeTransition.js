@@ -5,8 +5,7 @@ let isTransitioning = false;
 export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent) {
   if (isTransitioning) return;
 
-  const isSwitchingToLight = currentTheme === 'dark';
-  const nextTheme = isSwitchingToLight ? 'light' : 'dark';
+  const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -22,7 +21,7 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
   isTransitioning = true;
 
-  // Resolve (x, y) coordinates with 100% precision from caller or button rect
+  // Resolve (x, y) coordinates with exact precision from caller or button rect
   let x = typeof window !== 'undefined' ? window.innerWidth / 2 : 0;
   let y = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
 
@@ -52,9 +51,6 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
   // 1. Native View Transitions API (Chrome Desktop/Android, Safari 18+)
   if (typeof document !== 'undefined' && document.startViewTransition) {
     document.documentElement.classList.add('theme-transitioning');
-    if (isSwitchingToLight) {
-      document.documentElement.classList.add('theme-to-light');
-    }
 
     try {
       const transition = document.startViewTransition(() => {
@@ -74,14 +70,12 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
       document.documentElement.animate(
         {
-          clipPath: isSwitchingToLight ? [...clipPath].reverse() : clipPath,
+          clipPath,
         },
         {
           duration: 420,
           easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          pseudoElement: isSwitchingToLight
-            ? '::view-transition-old(root)'
-            : '::view-transition-new(root)',
+          pseudoElement: '::view-transition-new(root)',
         }
       );
 
@@ -89,7 +83,7 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
     } catch {
       // Transition aborted or failed
     } finally {
-      document.documentElement.classList.remove('theme-transitioning', 'theme-to-light');
+      document.documentElement.classList.remove('theme-transitioning');
       isTransitioning = false;
     }
     return;
@@ -97,11 +91,11 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
   // 2. Hardware-accelerated circular wave fallback for Mobile WebKit / Safari (iOS 15-17) / Firefox
   if (typeof document !== 'undefined') {
-    runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setTheme);
+    runFallbackWave(nextTheme, x, y, endRadius, setTheme);
   }
 }
 
-function runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setTheme) {
+function runFallbackWave(nextTheme, x, y, endRadius, setTheme) {
   const overlay = document.createElement('div');
   overlay.style.position = 'fixed';
   overlay.style.top = '0';
@@ -110,58 +104,30 @@ function runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setThem
   overlay.style.height = '100dvh';
   overlay.style.zIndex = '999999';
   overlay.style.pointerEvents = 'none';
-  overlay.style.backgroundColor = '#12100e';
+  overlay.style.backgroundColor = nextTheme === 'dark' ? '#12100e' : '#faf8f5';
 
   const origin = `${x}px ${y}px`;
 
-  if (!isSwitchingToLight) {
-    // Light -> Dark: Expanding circular wave from button
-    overlay.style.clipPath = `circle(0px at ${origin})`;
-    document.body.appendChild(overlay);
+  overlay.style.clipPath = `circle(0px at ${origin})`;
+  document.body.appendChild(overlay);
 
-    const anim = overlay.animate(
-      [
-        { clipPath: `circle(0px at ${origin})` },
-        { clipPath: `circle(${endRadius}px at ${origin})` },
-      ],
-      {
-        duration: 420,
-        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-        fill: 'forwards',
-      }
-    );
+  const anim = overlay.animate(
+    [
+      { clipPath: `circle(0px at ${origin})` },
+      { clipPath: `circle(${endRadius}px at ${origin})` },
+    ],
+    {
+      duration: 420,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      fill: 'forwards',
+    }
+  );
 
-    anim.onfinish = () => {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      setTheme('dark');
-      localStorage.setItem('gm_theme', 'dark');
-      overlay.remove();
-      isTransitioning = false;
-    };
-  } else {
-    // Dark -> Light: DOM updates underneath, dark layer contracts back into button
-    document.documentElement.setAttribute('data-theme', 'light');
-    setTheme('light');
-    localStorage.setItem('gm_theme', 'light');
-
-    overlay.style.clipPath = `circle(${endRadius}px at ${origin})`;
-    document.body.appendChild(overlay);
-
-    const anim = overlay.animate(
-      [
-        { clipPath: `circle(${endRadius}px at ${origin})` },
-        { clipPath: `circle(0px at ${origin})` },
-      ],
-      {
-        duration: 420,
-        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-        fill: 'forwards',
-      }
-    );
-
-    anim.onfinish = () => {
-      overlay.remove();
-      isTransitioning = false;
-    };
-  }
+  anim.onfinish = () => {
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    setTheme(nextTheme);
+    localStorage.setItem('gm_theme', nextTheme);
+    overlay.remove();
+    isTransitioning = false;
+  };
 }

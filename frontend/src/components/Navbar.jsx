@@ -205,9 +205,10 @@ export default function Navbar({
             onClick={(e) => {
               if (onToggleTheme) {
                 const rect = e.currentTarget.getBoundingClientRect();
-                const x = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width / 2);
-                const y = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height / 2);
-                onToggleTheme({ x, y });
+                onToggleTheme({
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
               } else {
                 setTheme(theme === 'dark' ? 'light' : 'dark');
               }
@@ -308,9 +309,10 @@ export default function Navbar({
             onClick={(e) => {
               if (onToggleTheme) {
                 const rect = e.currentTarget.getBoundingClientRect();
-                const x = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width / 2);
-                const y = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height / 2);
-                onToggleTheme({ x, y });
+                onToggleTheme({
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
               } else {
                 setTheme(theme === 'dark' ? 'light' : 'dark');
               }
