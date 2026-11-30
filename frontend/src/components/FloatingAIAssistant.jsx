@@ -185,11 +185,11 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
         <div
           style={{
             position: 'fixed',
-            bottom: '88px',
-            right: '24px',
+            bottom: '84px',
+            right: 'clamp(12px, 3vw, 24px)',
             zIndex: 1051,
-            width: 'min(400px, calc(100vw - 32px))',
-            height: 'min(540px, calc(100vh - 120px))',
+            width: 'min(400px, calc(100vw - clamp(24px, 6vw, 48px)))',
+            height: 'min(540px, calc(100dvh - 100px))',
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
             borderRadius: '16px',
@@ -491,8 +491,8 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
         aria-label="GenericMeds AI Assistant"
         style={{
           position: 'fixed',
-          bottom: '24px',
-          right: '24px',
+          bottom: 'clamp(16px, 3vw, 24px)',
+          right: 'clamp(16px, 3vw, 24px)',
           zIndex: 1050,
           background: 'var(--bg-surface)',
           border: '1px solid var(--border-subtle)',

@@ -164,7 +164,7 @@ export default function ComparisonSandbox({
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
             {sandboxItems.map((med) => (
               <div
                 key={med.id}
@@ -251,7 +251,60 @@ export default function ComparisonSandbox({
             )}
           </div>
 
-          <div className="data-table-container">
+          {/* Mobile Comparison Cards View */}
+          <div className="mobile-card-list">
+            {comparisonResult.items && comparisonResult.items.map((item, idx) => (
+              <div
+                key={item.medicine_id || item.product_id || idx}
+                style={{
+                  background: 'var(--bg-surface-elevated)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '10px',
+                  padding: '0.85rem 1rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.5rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text-main)' }}>
+                    {item.brand_name}
+                  </div>
+                  <span className={item.is_jan_aushadhi ? 'badge badge-generic' : 'badge badge-brand'} style={{ fontSize: '0.68rem' }}>
+                    {item.is_jan_aushadhi ? (isHindi ? 'पीएमबीजेपी जेनेरिक' : 'PMBJP Generic') : (isHindi ? 'ब्रांडेड एमआरपी' : 'Branded MRP')}
+                  </span>
+                </div>
+
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  {item.pack_size} {item.pack_unit}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.45rem' }}>
+                  <div>
+                    <span style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-main)' }}>
+                      ₹{item.package_price_inr ?? item.listed_price_inr ?? '—'}
+                    </span>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--terracotta-600)', marginLeft: '6px', fontWeight: 600 }}>
+                      (₹{item.unit_price_inr ?? '—'} / {isHindi ? 'इकाई' : 'unit'})
+                    </span>
+                  </div>
+
+                  {item.savings_vs_highest_pct ? (
+                    <span style={{ color: 'var(--green-700)', fontWeight: 800, fontSize: '0.78rem' }}>
+                      {isHindi ? `बचत ${item.savings_vs_highest_pct}%` : `Save ${item.savings_vs_highest_pct}%`}
+                    </span>
+                  ) : (
+                    <span style={{ color: 'var(--text-dim)', fontSize: '0.72rem' }}>
+                      {isHindi ? 'आधारभूत' : 'Baseline'}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Matrix Table */}
+          <div className="desktop-table-view data-table-container">
             <table className="data-table">
               <thead>
                 <tr>

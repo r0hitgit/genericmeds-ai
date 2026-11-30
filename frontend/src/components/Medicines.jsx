@@ -68,11 +68,11 @@ export default function Medicines({
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
             borderRadius: '12px',
-            padding: '8px 10px',
+            padding: '6px 8px',
             boxShadow: 'var(--card-shadow)',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
+            gap: '6px',
             maxWidth: '820px',
             position: 'relative',
           }}
@@ -82,10 +82,10 @@ export default function Medicines({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isHindi ? 'ब्रांड नाम (उदा. Dolo 650, Augmentin) या साल्ट (Paracetamol) से खोजें...' : 'Search by brand (e.g. Dolo 650, Augmentin, Pan 40) or salt (Paracetamol)...'}
+              placeholder={isHindi ? 'दवा या साल्ट खोजें (उदा. Dolo 650, Paracetamol)...' : 'Search brand or salt (e.g. Dolo 650, Augmentin)...'}
               style={{
                 width: '100%',
-                padding: '10px 14px',
+                padding: '9px 12px',
                 borderRadius: '8px',
                 border: 'none',
                 background: 'transparent',
@@ -122,15 +122,15 @@ export default function Medicines({
             disabled={searchLoading}
             className="btn-primary"
             style={{
-              padding: '10px 22px',
-              fontSize: '0.88rem',
+              padding: '9px 16px',
+              fontSize: '0.86rem',
               whiteSpace: 'nowrap',
               borderRadius: '8px',
               flexShrink: 0,
             }}
           >
             <Search size={15} />
-            <span>{searchLoading ? (isHindi ? 'खोज जारी है...' : 'Searching...') : (isHindi ? 'खोजें' : 'Search')}</span>
+            <span>{searchLoading ? (isHindi ? 'खोज जारी...' : 'Searching...') : (isHindi ? 'खोजें' : 'Search')}</span>
           </button>
         </form>
 
@@ -173,7 +173,7 @@ export default function Medicines({
       </div>
 
       {searchLoading && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1rem' }}>
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="clean-card" style={{ height: '180px', opacity: 0.5 }} />
           ))}
@@ -247,7 +247,7 @@ export default function Medicines({
           ) : (
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
               gap: '1rem',
             }}>
               {searchResults.items.map((med) => {

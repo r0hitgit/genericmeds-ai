@@ -86,12 +86,12 @@ export default function Home({
           style={{
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
-            borderRadius: '16px',
-            padding: '8px 10px',
+            borderRadius: '14px',
+            padding: '6px 8px',
             boxShadow: 'var(--card-shadow)',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
+            gap: '6px',
             maxWidth: '820px',
             position: 'relative',
           }}
@@ -101,10 +101,10 @@ export default function Home({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isHindi ? 'दवा या बीमारी, जैसे Dolo 650, Augmentin, Pan 40...' : 'Treatment, e.g. Dolo 650, Augmentin, Pan 40'}
+              placeholder={isHindi ? 'दवा या साल्ट खोजें (उदा. Dolo 650, Augmentin)...' : 'Treatment or salt, e.g. Dolo 650, Augmentin...'}
               style={{
                 width: '100%',
-                padding: '11px 14px',
+                padding: '10px 12px',
                 borderRadius: '8px',
                 border: 'none',
                 background: 'transparent',
@@ -141,7 +141,7 @@ export default function Home({
             disabled={searchLoading}
             className="btn-primary"
             style={{
-              padding: '11px 24px',
+              padding: '10px 18px',
               fontSize: '0.88rem',
               whiteSpace: 'nowrap',
               borderRadius: '8px',
@@ -151,8 +151,8 @@ export default function Home({
             <Search size={16} />
             <span>
               {searchLoading
-                ? (isHindi ? 'खोज जारी है...' : 'Searching...')
-                : (isHindi ? 'दवाएं खोजें' : 'Find medicines')}
+                ? (isHindi ? 'खोज जारी...' : 'Searching...')
+                : (isHindi ? 'खोजें' : 'Find medicines')}
             </span>
           </button>
         </form>
@@ -189,7 +189,7 @@ export default function Home({
       </div>
 
       {searchLoading && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1rem' }}>
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="clean-card" style={{ height: '180px', opacity: 0.5 }} />
           ))}
@@ -267,7 +267,7 @@ export default function Home({
           ) : (
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
               gap: '1rem',
             }}>
               {searchResults.items.map((med) => {
@@ -399,7 +399,7 @@ export default function Home({
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
         gap: '1rem',
       }}>
         <div
@@ -470,7 +470,7 @@ export default function Home({
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
           gap: '1rem',
         }}>
           <div className="clean-card" style={{ padding: '1.1rem 1.25rem' }}>

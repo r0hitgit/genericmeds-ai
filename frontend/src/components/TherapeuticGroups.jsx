@@ -74,7 +74,7 @@ export default function TherapeuticGroups({ onSelectGroup, language = 'en' }) {
       {!loading && !error && (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))',
           gap: '0.85rem',
         }}>
           {filteredGroups.map((g) => (

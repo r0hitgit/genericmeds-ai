@@ -101,7 +101,7 @@ export default function AlternativeComparisonModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '1.25rem',
+          padding: '0.5rem',
           pointerEvents: 'none',
         }}
       >
@@ -114,10 +114,10 @@ export default function AlternativeComparisonModal({
             pointerEvents: 'auto',
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
-            borderRadius: '16px',
+            borderRadius: '14px',
             maxWidth: '880px',
             width: '100%',
-            maxHeight: '90vh',
+            maxHeight: '94vh',
             display: 'flex',
             flexDirection: 'column',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
@@ -127,25 +127,26 @@ export default function AlternativeComparisonModal({
         >
           {/* Header */}
           <div style={{
-            padding: '1.25rem 1.5rem',
+            padding: '1rem 1.25rem',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            gap: '0.75rem',
             background: 'var(--bg-surface-elevated)',
           }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <Scale size={18} color="var(--terracotta-600)" />
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <Scale size={17} color="var(--terracotta-600)" style={{ flexShrink: 0 }} />
+                <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, wordBreak: 'break-word' }}>
                   {isHindi ? 'सत्यापित जेनेरिक विकल्प व मूल्य तुलना' : 'Verified Generic Alternative & Price Comparison'}
                 </h3>
-                <span className="badge badge-savings">
-                  <TrendingDown size={12} />
+                <span className="badge badge-savings" style={{ fontSize: '0.7rem' }}>
+                  <TrendingDown size={11} />
                   <span>{isHindi ? '80% तक बचत' : 'Save up to 80%'}</span>
                 </span>
               </div>
-              <p style={{ fontSize: '0.76rem', color: 'var(--text-muted)', margin: '0.2rem 0 0' }}>
+              <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', margin: '0.2rem 0 0' }}>
                 {isHindi
                   ? 'समान सक्रिय घटक, क्षमता समानता और जन औषधि मूल्य तुलना'
                   : 'Identical active ingredients, strength equivalence & Jan Aushadhi pricing comparison'}
@@ -156,8 +157,8 @@ export default function AlternativeComparisonModal({
               onClick={onClose}
               aria-label="Close"
               style={{
-                width: '32px',
-                height: '32px',
+                width: '34px',
+                height: '34px',
                 borderRadius: '8px',
                 border: '1px solid var(--border-subtle)',
                 display: 'flex',
@@ -166,6 +167,7 @@ export default function AlternativeComparisonModal({
                 color: 'var(--text-muted)',
                 background: 'var(--bg-surface)',
                 cursor: 'pointer',
+                flexShrink: 0,
               }}
             >
               <X size={16} />
@@ -173,7 +175,7 @@ export default function AlternativeComparisonModal({
           </div>
 
           {/* Body */}
-          <div style={{ padding: '1.5rem', overflowY: 'auto', overscrollBehavior: 'contain', flex: 1, display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div style={{ padding: '1rem 1.25rem', overflowY: 'auto', overscrollBehavior: 'contain', flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {/* Baseline Prescribed Medicine Card */}
             <div style={{
               background: 'var(--bg-surface-elevated)',
@@ -259,7 +261,117 @@ export default function AlternativeComparisonModal({
                       </span>
                     </div>
 
-                    <div className="data-table-container">
+                    {/* Mobile Alternative Cards View */}
+                    <div className="mobile-card-list">
+                      {data.candidates.map((cand, idx) => {
+                        const prod = cand.product;
+                        const isExact = cand.match_classification === 'EXACT_COMPOSITION_MATCH';
+                        return (
+                          <div
+                            key={prod.id || idx}
+                            style={{
+                              background: 'var(--bg-surface-elevated)',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '10px',
+                              padding: '0.85rem 1rem',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '0.65rem',
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
+                              <div>
+                                <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--text-main)' }}>
+                                  {prod.brand_name}
+                                </div>
+                                <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
+                                  {prod.ingredients.map((i) => `${i.name} ${i.strength_value}${i.strength_unit}`).join(', ')} • {prod.dosage_form}
+                                </div>
+                              </div>
+                              {isExact ? (
+                                <span className="badge badge-generic" style={{ flexShrink: 0, fontSize: '0.68rem' }}>
+                                  {isHindi ? 'सटीक समानता' : 'Exact Match'}
+                                </span>
+                              ) : (
+                                <span className="badge badge-brand" style={{ flexShrink: 0, fontSize: '0.68rem' }}>
+                                  {cand.match_classification}
+                                </span>
+                              )}
+                            </div>
+
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.5rem' }}>
+                              <div>
+                                <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-main)' }}>
+                                  {prod.latest_price ? `₹${prod.latest_price.amount_inr}` : (isHindi ? 'अप्रमाणित' : 'Unverified')}
+                                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 400, marginLeft: '4px' }}>
+                                    ({prod.pack_size} {prod.pack_unit})
+                                  </span>
+                                </div>
+                                {cand.alternative_unit_price && (
+                                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                                    ₹{cand.alternative_unit_price} / {isHindi ? 'इकाई' : 'unit'}
+                                  </div>
+                                )}
+                              </div>
+
+                              {cand.savings_percentage ? (
+                                <div style={{ textAlign: 'right' }}>
+                                  <span className="badge badge-savings" style={{ fontSize: '0.78rem' }}>
+                                    <TrendingDown size={11} />
+                                    <span>{isHindi ? `बचत ${cand.savings_percentage}%` : `Save ${cand.savings_percentage}%`}</span>
+                                  </span>
+                                  <div style={{ fontSize: '0.68rem', color: 'var(--green-700)', fontWeight: 600, marginTop: '2px' }}>
+                                    ₹{cand.unit_savings_inr} {isHindi ? 'बचत / इकाई' : 'saved / unit'}
+                                  </div>
+                                </div>
+                              ) : null}
+                            </div>
+
+                            <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'flex-end', paddingTop: '0.2rem' }}>
+                              <button
+                                onClick={() => onAddToSandbox && onAddToSandbox(prod)}
+                                style={{
+                                  padding: '0.35rem 0.65rem',
+                                  borderRadius: '6px',
+                                  background: 'var(--bg-surface)',
+                                  border: '1px solid var(--border-subtle)',
+                                  fontSize: '0.74rem',
+                                  fontWeight: 600,
+                                  color: 'var(--text-secondary)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '0.25rem',
+                                }}
+                              >
+                                <Plus size={12} />
+                                <span>{isHindi ? 'सैंडबॉक्स' : 'Sandbox'}</span>
+                              </button>
+
+                              {prod.is_jan_aushadhi && onLocateStores && (
+                                <button
+                                  onClick={() => {
+                                    onClose();
+                                    onLocateStores();
+                                  }}
+                                  className="btn-primary"
+                                  style={{
+                                    padding: '0.35rem 0.75rem',
+                                    fontSize: '0.74rem',
+                                    borderRadius: '6px',
+                                  }}
+                                >
+                                  <MapPin size={12} />
+                                  <span>{isHindi ? 'केंद्र खोजें' : 'Locate Store'}</span>
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Desktop Full Table View */}
+                    <div className="desktop-table-view data-table-container">
                       <table className="data-table">
                         <thead>
                           <tr>

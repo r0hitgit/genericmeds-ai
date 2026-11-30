@@ -114,6 +114,8 @@ html {
   font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -124,6 +126,9 @@ body {
   flex-direction: column;
   transition: background-color var(--transition-normal), color var(--transition-normal);
   line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100vw;
+  -webkit-text-size-adjust: 100%;
 }
 
 button {
@@ -165,13 +170,21 @@ a {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .max-w-content {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .max-w-content {
+    padding: 0 1.25rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -185,7 +198,7 @@ a {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  padding: 1.5rem;
+  padding: 1.15rem;
   box-shadow: var(--card-shadow);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
@@ -194,9 +207,18 @@ a {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem;
   box-shadow: var(--card-shadow);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+@media (min-width: 640px) {
+  .clean-card {
+    padding: 1.5rem;
+  }
+  .clean-card-interactive {
+    padding: 1.25rem 1.5rem;
+  }
 }
 
 .clean-card-interactive:hover {
@@ -365,6 +387,7 @@ a {
 .data-table-container {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -394,6 +417,42 @@ a {
 
 .data-table tr:hover {
   background: var(--bg-surface-subtle);
+}
+
+/* Mobile Responsive Helpers */
+@media (max-width: 640px) {
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input[type='text'],
+  input[type='search'],
+  input[type='number'],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .mobile-hide {
+    display: none !important;
+  }
+
+  .mobile-card-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .desktop-table-view {
+    display: block !important;
+  }
+}
+
+@media (min-width: 641px) {
+  .mobile-card-list {
+    display: none !important;
+  }
+
+  .desktop-table-view {
+    display: block !important;
+  }
 }
 
 /* Circular wave theme transitions */

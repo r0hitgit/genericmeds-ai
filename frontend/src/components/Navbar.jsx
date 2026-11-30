@@ -257,12 +257,15 @@ export default function Navbar({
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div style={{
-          padding: '1rem',
+          padding: '0.85rem 1rem 1.25rem',
           background: 'var(--bg-surface)',
           borderTop: '1px solid var(--border-subtle)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.5rem',
+          gap: '0.45rem',
+          maxHeight: 'calc(100dvh - 110px)',
+          overflowY: 'auto',
+          WebkitOverflowScrolling: 'touch',
         }}>
           {navItems.map((item) => {
             const Icon = item.icon;
