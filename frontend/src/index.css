@@ -407,11 +407,19 @@ a {
   isolation: isolate;
 }
 
-::view-transition-new(root) {
-  z-index: 9999;
+/* Light -> Dark: Incoming dark snapshot on top expanding outward */
+html[data-theme-transition='to-dark']::view-transition-old(root) {
+  z-index: 1;
+}
+html[data-theme-transition='to-dark']::view-transition-new(root) {
+  z-index: 999999;
 }
 
-::view-transition-old(root) {
+/* Dark -> Light: Outgoing dark snapshot on top contracting back into toggle button */
+html[data-theme-transition='to-light']::view-transition-old(root) {
+  z-index: 999999;
+}
+html[data-theme-transition='to-light']::view-transition-new(root) {
   z-index: 1;
 }
 

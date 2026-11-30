@@ -60,6 +60,18 @@ export default function Navbar({
     };
   }, []);
 
+  const handleThemeToggle = (e) => {
+    if (onToggleTheme) {
+      const icon = e.currentTarget.querySelector('svg') || e.currentTarget;
+      const rect = icon.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      onToggleTheme({ x, y });
+    } else {
+      setTheme(theme === 'dark' ? 'light' : 'dark');
+    }
+  };
+
   const navItems = [
     { id: 'home', label: language === 'hi' ? 'मुख्य पृष्ठ' : 'Home', icon: Home },
     { id: 'medicines', label: language === 'hi' ? 'दवाएं' : 'Medicines', icon: Search },
@@ -202,17 +214,7 @@ export default function Navbar({
           {/* Theme Switcher with Lucide Icon */}
           <button
             data-theme-toggle="true"
-            onClick={(e) => {
-              if (onToggleTheme) {
-                const rect = e.currentTarget.getBoundingClientRect();
-                onToggleTheme({
-                  x: rect.left + rect.width / 2,
-                  y: rect.top + rect.height / 2,
-                });
-              } else {
-                setTheme(theme === 'dark' ? 'light' : 'dark');
-              }
-            }}
+            onClick={handleThemeToggle}
             title="Toggle Theme"
             aria-label="Toggle Theme"
             style={{
@@ -306,17 +308,7 @@ export default function Navbar({
           {/* Mobile Theme Toggle */}
           <button
             data-theme-toggle="true"
-            onClick={(e) => {
-              if (onToggleTheme) {
-                const rect = e.currentTarget.getBoundingClientRect();
-                onToggleTheme({
-                  x: rect.left + rect.width / 2,
-                  y: rect.top + rect.height / 2,
-                });
-              } else {
-                setTheme(theme === 'dark' ? 'light' : 'dark');
-              }
-            }}
+            onClick={handleThemeToggle}
             style={{
               display: 'flex',
               alignItems: 'center',
