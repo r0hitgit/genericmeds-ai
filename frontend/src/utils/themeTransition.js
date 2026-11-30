@@ -2,7 +2,7 @@ import { flushSync } from 'react-dom';
 
 let isTransitioning = false;
 
-export async function toggleThemeWithWave(currentTheme, setTheme, event) {
+export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent) {
   if (isTransitioning) return;
 
   const isSwitchingToLight = currentTheme === 'dark';
@@ -22,31 +22,26 @@ export async function toggleThemeWithWave(currentTheme, setTheme, event) {
 
   isTransitioning = true;
 
-  // Accurately capture origin coordinates from event, target element, or fallback
-  let x = typeof window !== 'undefined' ? window.innerWidth - 30 : 0;
-  let y = 30;
+  // Resolve (x, y) coordinates with 100% precision from caller or button rect
+  let x = typeof window !== 'undefined' ? window.innerWidth / 2 : 0;
+  let y = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
 
-  try {
-    const targetEl =
-      event?.currentTarget ||
-      event?.target?.closest?.('button') ||
-      (typeof document !== 'undefined' ? document.querySelector('[data-theme-toggle]') : null);
-
-    if (targetEl?.getBoundingClientRect) {
-      const rect = targetEl.getBoundingClientRect();
+  if (coordsOrEvent) {
+    if (typeof coordsOrEvent.x === 'number' && typeof coordsOrEvent.y === 'number') {
+      x = coordsOrEvent.x;
+      y = coordsOrEvent.y;
+    } else if (coordsOrEvent.currentTarget?.getBoundingClientRect) {
+      const rect = coordsOrEvent.currentTarget.getBoundingClientRect();
       x = rect.left + rect.width / 2;
       y = rect.top + rect.height / 2;
-    } else if (event) {
-      if (event.touches && event.touches[0]) {
-        x = event.touches[0].clientX;
-        y = event.touches[0].clientY;
-      } else if (typeof event.clientX === 'number' && (event.clientX || event.clientY)) {
-        x = event.clientX;
-        y = event.clientY;
-      }
+    } else if (typeof coordsOrEvent.clientX === 'number' && typeof coordsOrEvent.clientY === 'number' && (coordsOrEvent.clientX || coordsOrEvent.clientY)) {
+      x = coordsOrEvent.clientX;
+      y = coordsOrEvent.clientY;
+    } else if (coordsOrEvent.target?.getBoundingClientRect) {
+      const rect = coordsOrEvent.target.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
     }
-  } catch {
-    // Keep fallback x, y
   }
 
   const endRadius = Math.hypot(
@@ -54,7 +49,7 @@ export async function toggleThemeWithWave(currentTheme, setTheme, event) {
     Math.max(y, window.innerHeight - y)
   );
 
-  // 1. Native View Transitions API (Modern Desktop Chrome/Edge, Android Chrome, Safari 18+)
+  // 1. Native View Transitions API (Chrome Desktop/Android, Safari 18+)
   if (typeof document !== 'undefined' && document.startViewTransition) {
     document.documentElement.classList.add('theme-transitioning');
     if (isSwitchingToLight) {
@@ -109,9 +104,10 @@ export async function toggleThemeWithWave(currentTheme, setTheme, event) {
 function runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setTheme) {
   const overlay = document.createElement('div');
   overlay.style.position = 'fixed';
-  overlay.style.inset = '0';
+  overlay.style.top = '0';
+  overlay.style.left = '0';
   overlay.style.width = '100vw';
-  overlay.style.height = '100vh';
+  overlay.style.height = '100dvh';
   overlay.style.zIndex = '999999';
   overlay.style.pointerEvents = 'none';
   overlay.style.backgroundColor = '#12100e';
@@ -119,7 +115,7 @@ function runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setThem
   const origin = `${x}px ${y}px`;
 
   if (!isSwitchingToLight) {
-    // Light -> Dark: Expanding circular wave from touch point
+    // Light -> Dark: Expanding circular wave from button
     overlay.style.clipPath = `circle(0px at ${origin})`;
     document.body.appendChild(overlay);
 
@@ -143,7 +139,7 @@ function runFallbackWave(nextTheme, isSwitchingToLight, x, y, endRadius, setThem
       isTransitioning = false;
     };
   } else {
-    // Dark -> Light: DOM updates underneath, dark layer contracts back into touch point
+    // Dark -> Light: DOM updates underneath, dark layer contracts back into button
     document.documentElement.setAttribute('data-theme', 'light');
     setTheme('light');
     localStorage.setItem('gm_theme', 'light');

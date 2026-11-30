@@ -202,7 +202,16 @@ export default function Navbar({
           {/* Theme Switcher with Lucide Icon */}
           <button
             data-theme-toggle="true"
-            onClick={(e) => (onToggleTheme ? onToggleTheme(e) : setTheme(theme === 'dark' ? 'light' : 'dark'))}
+            onClick={(e) => {
+              if (onToggleTheme) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width / 2);
+                const y = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height / 2);
+                onToggleTheme({ x, y });
+              } else {
+                setTheme(theme === 'dark' ? 'light' : 'dark');
+              }
+            }}
             title="Toggle Theme"
             aria-label="Toggle Theme"
             style={{
@@ -297,8 +306,14 @@ export default function Navbar({
           <button
             data-theme-toggle="true"
             onClick={(e) => {
-              if (onToggleTheme) onToggleTheme(e);
-              else setTheme(theme === 'dark' ? 'light' : 'dark');
+              if (onToggleTheme) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : (rect.left + rect.width / 2);
+                const y = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY : (rect.top + rect.height / 2);
+                onToggleTheme({ x, y });
+              } else {
+                setTheme(theme === 'dark' ? 'light' : 'dark');
+              }
             }}
             style={{
               display: 'flex',
