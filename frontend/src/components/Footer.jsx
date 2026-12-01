@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  ExternalLink, 
   Phone, 
   ShieldCheck, 
   HeartHandshake, 
@@ -13,6 +12,8 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer({ language = 'en', onNavigate }) {
   const [activeModal, setActiveModal] = useState(null); // 'privacy' | 'terms' | 'methodology' | null
@@ -338,7 +339,7 @@ export default function Footer({ language = 'en', onNavigate }) {
           color: 'var(--text-dim)',
         }}>
           <div>
-            © {new Date().getFullYear()} GenericMeds AI • {isHindi ? 'भारतीय नागरिकों हेतु सस्ती स्वास्थ्य सेवा पहल' : 'In Public Interest for Indian Healthcare Accessibility'}
+            © {CURRENT_YEAR} GenericMeds AI • {isHindi ? 'भारतीय नागरिकों हेतु सस्ती स्वास्थ्य सेवा पहल' : 'In Public Interest for Indian Healthcare Accessibility'}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>

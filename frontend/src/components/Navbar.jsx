@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Home,
-  Pill,
   Search,
   Scale,
   MapPin,
@@ -11,12 +10,10 @@ import {
   Landmark,
   Sun,
   Moon,
-  ExternalLink,
   Menu,
   X,
   AlertCircle
 } from 'lucide-react';
-import { api } from '../services/api';
 import BrandLogo from './BrandLogo';
 
 export default function Navbar({
@@ -29,36 +26,7 @@ export default function Navbar({
   onToggleTheme,
   sandboxCount,
 }) {
-  const [healthStatus, setHealthStatus] = useState({ online: false, checking: true });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    let isMounted = true;
-    const checkBackend = async () => {
-      try {
-        const res = await api.getHealth();
-        if (isMounted) {
-          setHealthStatus({
-            online: res.status === 'online',
-            service: res.service,
-            version: res.version,
-            db: res.database,
-            checking: false,
-          });
-        }
-      } catch (err) {
-        if (isMounted) {
-          setHealthStatus({ online: false, checking: false });
-        }
-      }
-    };
-    checkBackend();
-    const interval = setInterval(checkBackend, 30000);
-    return () => {
-      isMounted = false;
-      clearInterval(interval);
-    };
-  }, []);
 
   const handleThemeToggle = (e) => {
     if (onToggleTheme) {

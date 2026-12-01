@@ -5,11 +5,7 @@ import {
   ArrowUpRight,
   Plus,
   X,
-  AlertCircle,
-  Building2,
-  TrendingDown,
-  Sparkles,
-  MapPin
+  AlertCircle
 } from 'lucide-react';
 import AlternativeComparisonModal from './AlternativeComparisonModal';
 

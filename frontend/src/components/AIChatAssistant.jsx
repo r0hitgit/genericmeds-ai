@@ -4,12 +4,14 @@ import {
   User,
   Send,
   RotateCcw,
-  AlertCircle,
-  Sparkles
+  AlertCircle
 } from 'lucide-react';
 import { api } from '../services/api';
 
-export default function AIChatAssistant({ language, setLanguage }) {
+let chatMsgCounter = 0;
+const createMsgId = (prefix) => `${prefix}-${++chatMsgCounter}`;
+
+export default function AIChatAssistant({ language }) {
   const [messages, setMessages] = useState([
     {
       id: 'welcome',
@@ -44,7 +46,7 @@ export default function AIChatAssistant({ language, setLanguage }) {
     if (!text || loading) return;
 
     const userMsg = {
-      id: 'user-' + Date.now(),
+      id: createMsgId('user'),
       sender: 'user',
       text,
     };
@@ -68,7 +70,7 @@ export default function AIChatAssistant({ language, setLanguage }) {
       });
 
       const aiMsg = {
-        id: 'ai-' + Date.now(),
+        id: createMsgId('ai'),
         sender: 'ai',
         text: res.answer,
         followUps: res.follow_up_questions || [],
@@ -78,7 +80,7 @@ export default function AIChatAssistant({ language, setLanguage }) {
       setMessages((prev) => [...prev, aiMsg]);
     } catch (err) {
       const errorMsg = {
-        id: 'error-' + Date.now(),
+        id: createMsgId('error'),
         sender: 'ai',
         text: `Error communicating with AI Assistant: ${err.message}. Please try again.`,
       };
@@ -91,7 +93,7 @@ export default function AIChatAssistant({ language, setLanguage }) {
   const clearChat = () => {
     setMessages([
       {
-        id: 'welcome-' + Date.now(),
+        id: createMsgId('welcome'),
         sender: 'ai',
         text:
           language === 'hi'

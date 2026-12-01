@@ -7,9 +7,7 @@ import {
   Plus,
   MapPin,
   X,
-  AlertCircle,
-  CheckCircle2,
-  ExternalLink
+  AlertCircle
 } from 'lucide-react';
 import { api } from '../services/api';
 

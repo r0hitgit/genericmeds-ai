@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Tag, Search, ArrowUpRight, Layers } from 'lucide-react';
+import { Search, ArrowUpRight } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function TherapeuticGroups({ onSelectGroup, language = 'en' }) {

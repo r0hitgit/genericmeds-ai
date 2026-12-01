@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Clock,
   AlertCircle,
-  RotateCcw,
   CheckCircle2,
   Loader2
 } from 'lucide-react';
@@ -18,7 +17,6 @@ export default function KendraLocator({ language }) {
   const [radiusKm, setRadiusKm] = useState(10);
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsStatus, setGpsStatus] = useState('');
-  const [lastCoords, setLastCoords] = useState(null);
 
   // Manual search form fields
   const [pincode, setPincode] = useState('');
@@ -36,11 +34,6 @@ export default function KendraLocator({ language }) {
   const [resultsHeader, setResultsHeader] = useState('Verified Kendra Directory');
   const [resultsBadge, setResultsBadge] = useState('All Major Hubs');
   const [error, setError] = useState(null);
-  const [widerRadiusSuggested, setWiderRadiusSuggested] = useState(null);
-
-  useEffect(() => {
-    loadAllKendras();
-  }, []);
 
   const loadAllKendras = async () => {
     setLoading(true);
@@ -50,13 +43,36 @@ export default function KendraLocator({ language }) {
       setKendras(data || []);
       setResultsHeader('Verified Jan Aushadhi Kendra Directory');
       setResultsBadge('Pan-India Hubs');
-      setWiderRadiusSuggested(null);
     } catch (err) {
       setError(err.message || 'Failed to load Kendras.');
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let ignore = false;
+    const fetchInitial = async () => {
+      try {
+        const data = await api.getAllKendras({ limit: 30, is_24x7: filter24x7 ? true : undefined });
+        if (!ignore) {
+          setKendras(data || []);
+          setResultsHeader('Verified Jan Aushadhi Kendra Directory');
+          setResultsBadge('Pan-India Hubs');
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(err.message || 'Failed to load Kendras.');
+          setLoading(false);
+        }
+      }
+    };
+    fetchInitial();
+    return () => {
+      ignore = true;
+    };
+  }, [filter24x7]);
 
   const handleUseLocation = () => {
     if (!navigator.geolocation) {
@@ -71,7 +87,6 @@ export default function KendraLocator({ language }) {
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
-        setLastCoords({ lat: latitude, lon: longitude });
         setGpsStatus(`GPS acquired. Searching stores within ${radiusKm} km...`);
 
         try {
@@ -80,7 +95,6 @@ export default function KendraLocator({ language }) {
           setKendras(data.kendras || []);
           setResultsHeader(`Nearby Jan Aushadhi Kendras (Within ${radiusKm} km)`);
           setResultsBadge(`${data.total_found} Stores Near You`);
-          setWiderRadiusSuggested(data.wider_radius_suggested);
           setGpsStatus('');
         } catch (err) {
           setError(err.message || 'Error searching nearby Kendras.');
@@ -134,7 +148,7 @@ export default function KendraLocator({ language }) {
             source: res.source,
           });
         }
-      } catch (err) {
+      } catch {
         // Instant local lookup preserved if network error
       } finally {
         setPinDetecting(false);
@@ -181,29 +195,10 @@ export default function KendraLocator({ language }) {
         : `Jan Aushadhi Kendras in ${district || stateName}`;
       setResultsHeader(title);
       setResultsBadge(`${data.total_found ?? data.total ?? data.kendras?.length ?? 0} Stores Found`);
-      setWiderRadiusSuggested(null);
     } catch (err) {
       setError(err.message || 'Manual search failed.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleWiderSearch = (newRadius) => {
-    setRadiusKm(newRadius);
-    if (lastCoords) {
-      setLoading(true);
-      api.getNearbyKendras(lastCoords.lat, lastCoords.lon, newRadius, 30)
-        .then((data) => {
-          setKendras(data.kendras || []);
-          setResultsHeader(`Nearby Jan Aushadhi Kendras (Within ${newRadius} km)`);
-          setResultsBadge(`${data.total_found} Stores Near You`);
-          setWiderRadiusSuggested(data.wider_radius_suggested);
-        })
-        .catch((err) => setError(err.message))
-        .finally(() => setLoading(false));
-    } else {
-      handleUseLocation();
     }
   };
 
@@ -253,6 +248,23 @@ export default function KendraLocator({ language }) {
             <strong>Mandatory Stock Disclaimer:</strong> Store listings help locate nearby Jan Aushadhi stores but do not guarantee real-time inventory. Please call the store to verify availability before traveling.
           </div>
         </div>
+
+        {error && (
+          <div style={{
+            padding: '0.85rem 1rem',
+            background: 'var(--disclaimer-bg)',
+            border: '1px solid var(--disclaimer-border)',
+            borderRadius: '8px',
+            color: 'var(--terracotta-700)',
+            display: 'flex',
+            gap: '0.4rem',
+            alignItems: 'center',
+            fontSize: '0.82rem',
+          }}>
+            <AlertCircle size={15} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
       </div>
 
       <div style={{

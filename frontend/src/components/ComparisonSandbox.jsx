@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Scale,
   Trash2,
-  Plus,
   AlertCircle,
-  TrendingDown,
-  Layers
+  TrendingDown
 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -21,31 +18,39 @@ export default function ComparisonSandbox({
   const [error, setError] = useState(null);
   const isHindi = language === 'hi';
 
-  const runComparison = async (items = sandboxItems) => {
-    if (items.length < 2) {
-      setComparisonResult(null);
+  useEffect(() => {
+    if (sandboxItems.length < 2) {
       return;
     }
-    setComparing(true);
-    setError(null);
-    try {
-      const ids = items.map((i) => i.id);
-      const res = await api.comparePrices(ids);
-      setComparisonResult(res);
-    } catch (err) {
-      setError(err.message || (isHindi ? 'तुलना करने में त्रुटि हुई।' : 'Comparison failed.'));
-    } finally {
-      setComparing(false);
-    }
-  };
 
-  useEffect(() => {
-    if (sandboxItems.length >= 2) {
-      runComparison();
-    } else {
-      setComparisonResult(null);
-    }
-  }, [sandboxItems]);
+    let ignore = false;
+    const fetchComparison = async () => {
+      setComparing(true);
+      setError(null);
+      try {
+        const ids = sandboxItems.map((i) => i.id);
+        const res = await api.comparePrices(ids);
+        if (!ignore) {
+          setComparisonResult(res);
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(err.message || (isHindi ? 'तुलना करने में त्रुटि हुई।' : 'Comparison failed.'));
+        }
+      } finally {
+        if (!ignore) {
+          setComparing(false);
+        }
+      }
+    };
+
+    fetchComparison();
+    return () => {
+      ignore = true;
+    };
+  }, [sandboxItems, isHindi]);
+
+  const activeComparison = sandboxItems.length >= 2 ? comparisonResult : null;
 
   const loadPreset = async (queryTerm) => {
     try {
@@ -232,7 +237,7 @@ export default function ComparisonSandbox({
       )}
 
       {/* Comparison Calculation Matrix */}
-      {!comparing && comparisonResult && (
+      {!comparing && activeComparison && (
         <div className="clean-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
             <div>
@@ -243,17 +248,17 @@ export default function ComparisonSandbox({
                 {isHindi ? 'मानकीकृत प्रति-इकाई वैधानिक मूल्य तुलना' : 'Normalized per-unit statutory comparison'}
               </p>
             </div>
-            {comparisonResult.max_savings_percentage && (
+            {activeComparison.max_savings_percentage && (
               <span className="badge badge-savings" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}>
                 <TrendingDown size={14} />
-                <span>{isHindi ? `अधिकतम बचत: ${comparisonResult.max_savings_percentage}%` : `Max Savings: ${comparisonResult.max_savings_percentage}%`}</span>
+                <span>{isHindi ? `अधिकतम बचत: ${activeComparison.max_savings_percentage}%` : `Max Savings: ${activeComparison.max_savings_percentage}%`}</span>
               </span>
             )}
           </div>
 
           {/* Mobile Comparison Cards View */}
           <div className="mobile-card-list">
-            {comparisonResult.items && comparisonResult.items.map((item, idx) => (
+            {activeComparison.items && activeComparison.items.map((item, idx) => (
               <div
                 key={item.medicine_id || item.product_id || idx}
                 style={{
@@ -317,7 +322,7 @@ export default function ComparisonSandbox({
                 </tr>
               </thead>
               <tbody>
-                {comparisonResult.items && comparisonResult.items.map((item, idx) => (
+                {activeComparison.items && activeComparison.items.map((item, idx) => (
                   <tr key={item.medicine_id || item.product_id || idx}>
                     <td style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                       {item.brand_name}
@@ -349,7 +354,7 @@ export default function ComparisonSandbox({
             </table>
           </div>
 
-          {(comparisonResult.cautionary_notice || comparisonResult.safety_disclaimer) && (
+          {(activeComparison.cautionary_notice || activeComparison.safety_disclaimer) && (
             <div style={{
               padding: '0.75rem 1rem',
               background: 'var(--disclaimer-bg)',
@@ -362,7 +367,7 @@ export default function ComparisonSandbox({
               alignItems: 'center',
             }}>
               <AlertCircle size={15} style={{ flexShrink: 0 }} />
-              <span>{comparisonResult.cautionary_notice || comparisonResult.safety_disclaimer}</span>
+              <span>{activeComparison.cautionary_notice || activeComparison.safety_disclaimer}</span>
             </div>
           )}
         </div>

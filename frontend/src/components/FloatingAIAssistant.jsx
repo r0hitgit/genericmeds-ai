@@ -5,11 +5,12 @@ import {
   Send,
   RotateCcw,
   Maximize2,
-  AlertCircle,
-  Sparkles,
-  MessageSquare
+  AlertCircle
 } from 'lucide-react';
 import { api } from '../services/api';
+
+let floatMsgCounter = 0;
+const createFloatMsgId = (prefix) => `${prefix}-${++floatMsgCounter}`;
 
 export default function FloatingAIAssistant({ language, onOpenFullChat }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,7 +54,7 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
     if (!text || loading) return;
 
     const userMsg = {
-      id: 'user-' + Date.now(),
+      id: createFloatMsgId('user'),
       sender: 'user',
       text,
     };
@@ -77,7 +78,7 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
       });
 
       const aiMsg = {
-        id: 'ai-' + Date.now(),
+        id: createFloatMsgId('ai'),
         sender: 'ai',
         text: res.answer,
         followUps: res.follow_up_questions || [],
@@ -87,7 +88,7 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
       setMessages((prev) => [...prev, aiMsg]);
     } catch (err) {
       const errorMsg = {
-        id: 'error-' + Date.now(),
+        id: createFloatMsgId('error'),
         sender: 'ai',
         text: `Error connecting to AI Assistant: ${err.message}. Please try again.`,
       };
@@ -100,7 +101,7 @@ export default function FloatingAIAssistant({ language, onOpenFullChat }) {
   const clearChat = () => {
     setMessages([
       {
-        id: 'welcome-' + Date.now(),
+        id: createFloatMsgId('welcome'),
         sender: 'ai',
         text:
           language === 'hi'

@@ -12,7 +12,7 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Reduced motion: instant toggle without animation
+  // Reduced motion preference
   if (prefersReducedMotion) {
     document.documentElement.setAttribute('data-theme', nextTheme);
     setTheme(nextTheme);
@@ -22,7 +22,6 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
   isTransitioning = true;
 
-  // Resolve (x, y) coordinates with exact precision from caller or button icon rect
   let x = typeof window !== 'undefined' ? window.innerWidth / 2 : 0;
   let y = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
 
@@ -59,7 +58,6 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
   const transitionAttr = isToDark ? 'to-dark' : 'to-light';
 
-  // 1. Native View Transitions API (Chrome Desktop/Android, Safari 18+)
   if (typeof document !== 'undefined' && document.startViewTransition) {
     document.documentElement.classList.add('theme-transitioning');
     document.documentElement.setAttribute('data-theme-transition', transitionAttr);
@@ -85,8 +83,6 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
         `circle(0px at ${origin})`,
       ];
 
-      // Light -> Dark: new dark snapshot expands from toggle key (0px -> endRadius)
-      // Dark -> Light: old dark snapshot contracts back along same path into toggle key (endRadius -> 0px)
       const targetPseudo = isToDark
         ? '::view-transition-new(root)'
         : '::view-transition-old(root)';
@@ -103,7 +99,7 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
 
       await transition.finished;
     } catch {
-      // Transition aborted or failed
+      // Aborted
     } finally {
       document.documentElement.classList.remove('theme-transitioning');
       document.documentElement.removeAttribute('data-theme-transition');
@@ -112,13 +108,12 @@ export async function toggleThemeWithWave(currentTheme, setTheme, coordsOrEvent)
     return;
   }
 
-  // 2. Hardware-accelerated circular wave fallback for Mobile WebKit / Safari (iOS 15-17) / Firefox
   if (typeof document !== 'undefined') {
-    runFallbackWave(isToDark, nextTheme, x, y, endRadius, setTheme);
+    runFallbackWave(isToDark, x, y, endRadius, setTheme);
   }
 }
 
-function runFallbackWave(isToDark, nextTheme, x, y, endRadius, setTheme) {
+function runFallbackWave(isToDark, x, y, endRadius, setTheme) {
   const origin = `${x}px ${y}px`;
   const overlay = document.createElement('div');
   overlay.style.position = 'fixed';
@@ -153,7 +148,6 @@ function runFallbackWave(isToDark, nextTheme, x, y, endRadius, setTheme) {
       isTransitioning = false;
     };
   } else {
-    // Switch underlying DOM to light immediately, then contract dark overlay into button
     document.documentElement.setAttribute('data-theme', 'light');
     setTheme('light');
     localStorage.setItem('gm_theme', 'light');

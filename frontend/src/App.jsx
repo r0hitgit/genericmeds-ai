@@ -224,7 +224,6 @@ export default function App() {
           {activeTab === 'chat' && (
             <AIChatAssistant
               language={language}
-              setLanguage={setLanguage}
             />
           )}
 

@@ -5,8 +5,7 @@ import {
   ArrowUpRight,
   Plus,
   X,
-  AlertCircle,
-  Filter
+  AlertCircle
 } from 'lucide-react';
 import AlternativeComparisonModal from './AlternativeComparisonModal';
 

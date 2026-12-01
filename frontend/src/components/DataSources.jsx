@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Landmark, CheckCircle2, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function DataSources({ language = 'en' }) {
